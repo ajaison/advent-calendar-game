@@ -4,11 +4,38 @@ import './App.css'
 
 function App() {
   const [selectedDay, setSelectedDay] = useState<number | null>(null)
+  const [openedDays, setOpenedDays] = useState<number[]>([])
   const modalRef = useRef<HTMLDivElement>(null)
 
   const handleDayClick = (day: number) => {
     console.log(`Day ${day} clicked!`);
     setSelectedDay(day)
+  }
+
+  // Load opened days from localStorage on first render
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem('openedDays')
+      if (stored) {
+        const parsed = JSON.parse(stored) as number[]
+        if (Array.isArray(parsed)) setOpenedDays(parsed)
+      }
+    } catch (_) {
+      // ignore parse errors
+    }
+  }, [])
+
+  // Persist opened days whenever they change
+  useEffect(() => {
+    try {
+      localStorage.setItem('openedDays', JSON.stringify(openedDays))
+    } catch (_) {
+      // ignore storage errors
+    }
+  }, [openedDays])
+
+  const markDayOpened = (day: number) => {
+    setOpenedDays(prev => (prev.includes(day) ? prev : [...prev, day]))
   }
 
   // Focus the modal when it opens
@@ -29,15 +56,18 @@ function App() {
         <div className="calendar-grid" role="grid" aria-label="Calendar days 1-32">
           {Array.from({ length: 32 }, (_, index) => {
             const day = index + 1;
+            const isOpened = openedDays.includes(day)
             return (
               <button
                 key={day}
-                className="calendar-day closed"
+                className={`calendar-day ${isOpened ? 'opened' : 'closed'}`}
                 onClick={() => handleDayClick(day)}
-                aria-label={`Day ${day} closed`}
+                disabled={isOpened}
+                aria-label={`Day ${day} ${isOpened ? 'opened' : 'closed'}`}
                 role="gridcell"
               >
                 <span className="day-number">{day}</span>
+                {isOpened && <span className="day-status">🎮</span>}
               </button>
             );
           })}
@@ -108,7 +138,14 @@ function App() {
             </div>
             
             {selectedDay === 1 ? (
-              <WordleGame onGameComplete={(won) => console.log(`Game completed. Won: ${won}`)} />
+              <WordleGame 
+                onGameComplete={(won) => {
+                  console.log(`Game completed. Won: ${won}`)
+                  if (won) {
+                    markDayOpened(1)
+                  }
+                }} 
+              />
             ) : (
               <div style={{ textAlign: 'center', padding: '2rem' }}>
                 <h3>🎮 Game Coming Soon!</h3>
