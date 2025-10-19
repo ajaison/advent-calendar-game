@@ -1,0 +1,148 @@
+/* Wordle Game Styles */
+.wordle-game {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+.wordle-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.wordle-header h2 {
+  margin: 0 0 0.5rem 0;
+  color: #2c3e50;
+}
+
+.wordle-header p {
+  margin: 0.5rem 0;
+  color: #666;
+}
+
+.game-message {
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+.game-message.won {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.game-message.lost {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.wordle-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.wordle-row {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.wordle-cell {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.wordle-cell.typing {
+  border-color: #007bff;
+  animation: pulse 0.5s ease-in-out;
+}
+
+.wordle-cell.correct {
+  background: #28a745;
+  color: white;
+  border-color: #28a745;
+  animation: flip 0.6s ease-in-out;
+}
+
+.wordle-cell.present {
+  background: #ffc107;
+  color: white;
+  border-color: #ffc107;
+  animation: flip 0.6s ease-in-out;
+}
+
+.wordle-cell.absent {
+  background: #6c757d;
+  color: white;
+  border-color: #6c757d;
+  animation: flip 0.6s ease-in-out;
+}
+
+.wordle-keyboard {
+  text-align: center;
+}
+
+.wordle-keyboard p {
+  margin: 0 0 1rem 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.current-guess {
+  font-family: 'Courier New', monospace;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #007bff;
+  background: #f8f9fa;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 2px solid #e9ecef;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes flip {
+  0% { transform: rotateX(0); }
+  50% { transform: rotateX(-90deg); }
+  100% { transform: rotateX(0); }
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .wordle-game {
+    margin: 1rem;
+    padding: 1rem;
+  }
+  
+  .wordle-cell {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+  
+  .wordle-row {
+    gap: 0.3rem;
+  }
+}
